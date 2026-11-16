@@ -1,5 +1,7 @@
 import Header from "@/components/layouts/Header"
 import BottomNavigation from "@/components/layouts/BottomNavigation"
+import AppDownloadBanner from "@/components/layouts/AppDownloadBanner"
+import Footer from "@/components/layouts/Footer"
 import { cookies } from "next/headers"
 import GetQueryClient from "@/lib/GetQueryClient"
 import { queries } from "@/lib/queries"
@@ -26,8 +28,10 @@ export default async function RootLayout({
   return (
     <>
       <HydrationBoundary state={dehydratedState}>
+        <AppDownloadBanner />
         <Header />
         <main className="pb-40 md:pb-20">{children}</main>
+        <Footer />
         <BottomNavigation />
       </HydrationBoundary>
     </>

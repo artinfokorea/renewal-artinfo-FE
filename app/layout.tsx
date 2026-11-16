@@ -6,6 +6,7 @@ import Script from "next/script"
 import * as gtag from "@/lib/gtag"
 import JsonLd from "@/components/seo/JsonLd"
 import { siteJsonLd } from "@/lib/jsonld"
+import { APP_STORE_ID } from "@/lib/appStore"
 import {
   SITE_DESCRIPTION,
   SITE_TITLE,
@@ -73,6 +74,8 @@ export const metadata: Metadata = {
     },
   },
   manifest: "/manifest.json",
+  /* iOS Safari 스마트 앱 배너 (apple-itunes-app) */
+  itunes: { appId: APP_STORE_ID },
   verification: {
     other: {
       "naver-site-verification": ["4871394d609daee93d74e672332148eb3c6b3fa9"],

@@ -8,12 +8,14 @@ import {
 } from "@headlessui/react"
 import HamburgerIcon from "../icons/HamburgerIcon"
 import Link from "next/link"
+import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { useSession } from "next-auth/react"
 import { JobTimeType } from "@/types/jobs"
 import { useQuery } from "@tanstack/react-query"
 import { queries } from "@/lib/queries"
 import { UserType } from "@/types/users"
+import { APP_LINK_PATH } from "@/lib/appStore"
 
 interface Props {
   isBarOpen: boolean
@@ -84,6 +86,12 @@ const MobileDropDown = ({ handleBar, handleSign }: Props) => {
                 <DropDownMenu href="/admin" label="관리자" />
               )}
               {/* <DropDownMenu href="/my-activities" label="내 활동" /> */}
+              <MenuItem>
+                <a href={APP_LINK_PATH} className="flex w-full items-center gap-2 py-2 font-semibold text-main">
+                  <Image src="/img/icons/icon-96x96.png" alt="" width={22} height={22} className="h-[22px] w-[22px] rounded-md" />
+                  앱 다운로드
+                </a>
+              </MenuItem>
 
               <MenuItem>
                 {data?.user ? (
