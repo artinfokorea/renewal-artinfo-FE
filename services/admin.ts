@@ -4,7 +4,10 @@ import {
   AdminBreakdown,
   AdminDaily,
   AdminEngagement,
+  AdminAppVersions,
   AdminOverview,
+  AppPlatform,
+  SaveAppVersionBody,
   AdminUsers,
   AdminUsersParams,
   AdminUsersSummary,
@@ -92,3 +95,24 @@ export const updateAdminUserType = (id: number, type: "ADMIN" | "CLIENT") =>
 /* 탈퇴 처리 — 익명화 + soft delete + 푸시 토큰 삭제. 자기 자신·관리자는 서버가 거절 */
 export const withdrawAdminUser = (id: number) =>
   authApiRequest.delete<SuccessResponse>(`/admin/users/${id}`)
+
+/* ---------- 앱 최소 버전 ---------- */
+
+export const getAdminAppVersions = async (): Promise<AdminAppVersions> => {
+  const response = await authApiRequest.get<DetailApiResponse<AdminAppVersions>>(
+    "/admin/app-versions",
+  )
+  return response.item
+}
+
+/* 저장 후 서버가 전체 목록을 돌려준다 */
+export const saveAdminAppVersion = async (
+  platform: AppPlatform,
+  body: SaveAppVersionBody,
+): Promise<AdminAppVersions> => {
+  const response = await authApiRequest.put<DetailApiResponse<AdminAppVersions>>(
+    `/admin/app-versions/${platform}`,
+    body,
+  )
+  return response.item
+}

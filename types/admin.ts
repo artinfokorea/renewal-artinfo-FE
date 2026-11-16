@@ -172,3 +172,29 @@ export interface AdminUsers {
   query: string | null
   users: AdminUser[]
 }
+
+/* ---------- 앱 최소 버전 ---------- */
+
+export type AppPlatform = "ios" | "android"
+
+export interface AdminAppVersion {
+  platform: AppPlatform
+  /** 이보다 낮은 앱은 강제 업데이트 */
+  minVersion: string
+  /** 스토어 최신 버전 — 이보다 낮으면 선택 안내 (미설정 null) */
+  latestVersion: string | null
+  message: string | null
+  storeUrl: string
+  updatedBy: number | null
+  updatedAt: string
+}
+
+export interface AdminAppVersions {
+  versions: AdminAppVersion[]
+}
+
+export interface SaveAppVersionBody {
+  minVersion: string
+  latestVersion?: string | null
+  message?: string | null
+}
