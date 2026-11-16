@@ -2,7 +2,7 @@
 export const APP_STORE_URL = "https://apps.apple.com/kr/app/id6831637981"
 export const PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.artinfokorea.app"
-/** iOS Safari 스마트 앱 배너용 App Store 숫자 ID */
+/** App Store 숫자 ID (apple-itunes-app 메타 태그는 자체 배너와 겹쳐서 쓰지 않는다) */
 export const APP_STORE_ID = "6831637981"
 /** 기기별 분기 라우트 (app/app/route.ts) */
 export const APP_LINK_PATH = "/app"
