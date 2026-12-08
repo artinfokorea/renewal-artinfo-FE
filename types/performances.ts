@@ -57,3 +57,17 @@ export type PERFORMANCE_AREA = {
   name: string
   address: string
 }
+
+/** 연관 공연 추천 이유 — 서버 GET /performances/:id/related */
+export type RelatedReason = "CAST" | "VENUE" | "SERIES" | "HOST" | "GENRE" | "REGION"
+
+export const RELATED_REASON_LABEL: Record<RelatedReason, string> = {
+  CAST: "같은 출연자",
+  VENUE: "같은 공연장",
+  SERIES: "같은 시리즈",
+  HOST: "같은 주최",
+  GENRE: "비슷한 공연",
+  REGION: "같은 지역",
+}
+
+export type RELATED_PERFORMANCE = PERFORMANCE & { reason: RelatedReason }

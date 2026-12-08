@@ -61,6 +61,7 @@ import {
   getPerformanceAreas,
   getPerformances,
   getPerformancesCount,
+  getRelatedPerformances,
 } from "@/services/performances"
 import { PerformancesRequest } from "@/interface/performances"
 import {
@@ -227,6 +228,10 @@ const performances = createQueryKeys("performances", {
   detail: (performanceId: number) => ({
     queryKey: [performanceId],
     queryFn: () => getPerformance(performanceId),
+  }),
+  related: (performanceId: number, size: number) => ({
+    queryKey: [performanceId, size],
+    queryFn: () => getRelatedPerformances(performanceId, size),
   }),
   list: (filters: PerformancesRequest) => ({
     queryKey: [{ filters }],

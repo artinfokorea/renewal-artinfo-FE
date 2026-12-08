@@ -15,6 +15,7 @@ import {
   PERFORMANCE,
   PERFORMANCE_AREA,
   PERFORMANCE_DETAIL,
+  RELATED_PERFORMANCE,
 } from "@/types/performances"
 import {
   PerformancePayload,
@@ -134,4 +135,15 @@ export const getPerformanceAreas = async (
   } catch (error) {
     throw new Error(exceptionHandler(error, "API getPerformanceAreas error"))
   }
+}
+
+/* 연관 공연 (같은 출연자·공연장·시리즈·주최·장르·지역 순) */
+export const getRelatedPerformances = async (
+  id: number,
+  size: number,
+): Promise<RELATED_PERFORMANCE[]> => {
+  const response = await publicApiRequest.get<
+    DetailApiResponse<{ performances: RELATED_PERFORMANCE[] }>
+  >(`/performances/${id}/related`, { params: { size } })
+  return response.item.performances
 }

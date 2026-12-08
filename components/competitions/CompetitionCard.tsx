@@ -12,6 +12,8 @@ interface Props {
   compact?: boolean
   /** 상세 하단 추천처럼 클릭을 따로 기록할 때 */
   onClick?: () => void
+  /** 제목 위 작은 라벨 (예: 추천 이유 "같은 부문") */
+  badge?: string
 }
 
 /** 포스터 위에 얹는 D-day 또는 상태 배지 */
@@ -88,7 +90,7 @@ export const CompetitionPoster = ({
  * 목록(데스크톱 4칸·모바일 2칸)과 홈 섹션이 같이 쓴다.
  */
 const CompetitionCard = forwardRef<HTMLDivElement, Props>(
-  ({ competition, isLastPage = true, compact, onClick }, ref) => {
+  ({ competition, isLastPage = true, compact, onClick, badge }, ref) => {
     const filter = filters()
     const sub =
       competition.phase === "UPCOMING"
@@ -104,8 +106,11 @@ const CompetitionCard = forwardRef<HTMLDivElement, Props>(
             competition={competition}
             sizes={compact ? "(max-width: 768px) 150px, 200px" : "(max-width: 768px) 50vw, 240px"}
           />
+          {badge && (
+            <span className="mt-2 inline-block rounded bg-[#E8F3FF] px-1.5 py-0.5 text-[11px] font-bold text-[#1B64DA]">{badge}</span>
+          )}
           <h3
-            className={`mt-2 line-clamp-2 font-bold leading-snug text-[#191F28] group-hover:text-main ${
+            className={`${badge ? "mt-1" : "mt-2"} line-clamp-2 font-bold leading-snug text-[#191F28] group-hover:text-main ${
               compact ? "text-[14px]" : "text-[15px]"
             }`}
           >
