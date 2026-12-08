@@ -4,6 +4,7 @@ import {
   getAdminBreakdown,
   getAdminDaily,
   getAdminEngagement,
+  getAdminExploration,
   getAdminAppVersions,
   getAdminOverview,
   getAdminUsers,
@@ -282,6 +283,10 @@ const admin = createQueryKeys("admin", {
   engagement: (days: number) => ({
     queryKey: [days],
     queryFn: () => getAdminEngagement(days),
+  }),
+  exploration: (days: number, pivot?: string) => ({
+    queryKey: [days, pivot ?? ""],
+    queryFn: () => getAdminExploration(days, pivot),
   }),
   usersSummary: () => ({
     queryKey: [""],

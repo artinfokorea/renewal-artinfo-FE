@@ -11,6 +11,7 @@ import { UserType } from "@/types/users"
 import ConfirmDialog from "../dialog/ConfirmDialog"
 import ItemManageBox from "../common/ItemManageBox"
 import { CompetitionPoster } from "./CompetitionCard"
+import CompetitionRecommendations from "./CompetitionRecommendations"
 
 interface Props {
   competition: COMPETITION
@@ -228,6 +229,8 @@ const CompetitionDetailContainer = ({ competition: c, deleteCompetition }: Props
           </div>
         </aside>
       </div>
+
+      <CompetitionRecommendations competition={c} />
 
       {/* 모바일 하단 고정 CTA — 하단 네비(h-20) 위 */}
       <div className="fixed inset-x-0 bottom-20 z-40 flex items-center gap-3 border-t border-[#E5E8EB] bg-white px-4 py-2.5 md:hidden">

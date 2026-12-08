@@ -1,4 +1,5 @@
 import React, { useState } from "react"
+import PerformanceRecommendations from "./PerformanceRecommendations"
 import ConfirmDialog from "../dialog/ConfirmDialog"
 import { useQuery } from "@tanstack/react-query"
 import { queries } from "@/lib/queries"
@@ -183,6 +184,7 @@ const PerformanceDetailContainer = ({
           )}
         </TabPanels>
       </TabGroup>
+      <PerformanceRecommendations performanceId={performance.id} />
       <ConfirmDialog
         isOpen={isDeleteConfirmDialog}
         handleDialog={() => setIsDeleteConfirmDialog(!isDeleteConfirmDialog)}

@@ -8,18 +8,22 @@ import FallbackImage from "../common/FallbackImage"
 interface Props {
   isLastPage: boolean
   performance: PERFORMANCE
+  /** 기본은 현재 경로 + id (목록). 상세 하단 추천처럼 다른 경로에서 쓸 때 넘긴다 */
+  href?: string
+  onClick?: () => void
 }
 
 /** 공연 포스터 카드 — 기존 3:4 포스터 비율 유지, 제목·기간은 왼쪽 정렬 */
 const PerformanceCard = forwardRef<HTMLDivElement, Props>(
-  ({ isLastPage, performance }, ref) => {
+  ({ isLastPage, performance, href, onClick }, ref) => {
     const pathname = usePathname()
     const filter = filters()
 
     return (
       <li>
         <Link
-          href={`${pathname}/${performance.id}`}
+          href={href ?? `${pathname}/${performance.id}`}
+          onClick={onClick}
           prefetch={false}
           className="group flex flex-col gap-2.5"
         >

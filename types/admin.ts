@@ -198,3 +198,42 @@ export interface SaveAppVersionBody {
   latestVersion?: string | null
   message?: string | null
 }
+
+/* 콩쿠르·공연 상세 탐색 (GET /admin/stats/exploration) */
+export type ExplorationSection = "competitions" | "performances"
+
+export interface ExplorationPoint {
+  date: string
+  /** 상세를 1개 이상 본 방문 (방문자 × 날짜) */
+  visitors: number
+  /** 상세 한 페이지만 보고 나간 방문 */
+  singlePage: number
+  /** 같은 섹션 상세를 2개 이상 본 방문 */
+  multiDetail: number
+  /** 목록을 거치지 않고 상세 → 상세로 넘어간 방문 (추천 클릭 대리 지표) */
+  hopped: number
+  /** 본 상세 수 합 */
+  details: number
+}
+
+export interface ExplorationSummary {
+  from: string
+  to: string
+  visitors: number
+  singlePageRate: number | null
+  multiDetailRate: number | null
+  hopRate: number | null
+  avgDetails: number | null
+}
+
+export interface AdminExploration {
+  days: number
+  pivot: string | null
+  sections: {
+    section: ExplorationSection
+    total: ExplorationSummary
+    before: ExplorationSummary | null
+    after: ExplorationSummary | null
+    daily: ExplorationPoint[]
+  }[]
+}

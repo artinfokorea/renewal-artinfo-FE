@@ -10,6 +10,8 @@ interface Props {
   isLastPage?: boolean
   /** 홈 섹션처럼 작게 쓸 때 */
   compact?: boolean
+  /** 상세 하단 추천처럼 클릭을 따로 기록할 때 */
+  onClick?: () => void
 }
 
 /** 포스터 위에 얹는 D-day 또는 상태 배지 */
@@ -86,7 +88,7 @@ export const CompetitionPoster = ({
  * 목록(데스크톱 4칸·모바일 2칸)과 홈 섹션이 같이 쓴다.
  */
 const CompetitionCard = forwardRef<HTMLDivElement, Props>(
-  ({ competition, isLastPage = true, compact }, ref) => {
+  ({ competition, isLastPage = true, compact, onClick }, ref) => {
     const filter = filters()
     const sub =
       competition.phase === "UPCOMING"
@@ -97,7 +99,7 @@ const CompetitionCard = forwardRef<HTMLDivElement, Props>(
 
     return (
       <li className="min-w-0 list-none">
-        <Link href={`/competitions/${competition.id}`} className="group block">
+        <Link href={`/competitions/${competition.id}`} onClick={onClick} className="group block">
           <CompetitionPoster
             competition={competition}
             sizes={compact ? "(max-width: 768px) 150px, 200px" : "(max-width: 768px) 50vw, 240px"}

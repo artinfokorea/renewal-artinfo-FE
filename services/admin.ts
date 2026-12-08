@@ -4,6 +4,7 @@ import {
   AdminBreakdown,
   AdminDaily,
   AdminEngagement,
+  AdminExploration,
   AdminAppVersions,
   AdminOverview,
   AppPlatform,
@@ -114,5 +115,16 @@ export const saveAdminAppVersion = async (
     `/admin/app-versions/${platform}`,
     body,
   )
+  return response.item
+}
+
+/* 콩쿠르·공연 상세 탐색 — pivot(변경일)을 주면 변경일~오늘과 바로 앞 같은 길이를 비교한다 */
+export const getAdminExploration = async (
+  days: number,
+  pivot?: string,
+): Promise<AdminExploration> => {
+  const response = await authApiRequest.get<
+    DetailApiResponse<AdminExploration>
+  >("/admin/stats/exploration", { params: { days, pivot } })
   return response.item
 }
