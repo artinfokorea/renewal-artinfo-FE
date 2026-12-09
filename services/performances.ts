@@ -138,6 +138,18 @@ export const getPerformanceAreas = async (
 }
 
 /* 연관 공연 (같은 출연자·공연장·시리즈·주최·장르·지역 순) */
+/* 인기 진행 중 공연 — 최근 30일 상세 조회수 순 (홈 공연 포스터 채우기) */
+export const getPopularPerformances = async (
+  size: number,
+): Promise<PERFORMANCE[]> => {
+  const response = await publicApiRequest.get<
+    DetailApiResponse<{ performances: PERFORMANCE[] }>
+  >("/performances/popular", {
+    params: { size },
+  })
+  return response.item.performances
+}
+
 export const getRelatedPerformances = async (
   id: number,
   size: number,

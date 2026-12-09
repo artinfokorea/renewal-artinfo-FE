@@ -29,6 +29,10 @@ const page = async () => {
       queryClient.prefetchQuery({
         ...queries.ads.list(AdvertisementType.EXHIBITION),
       }),
+      // 공연 광고가 4개 미만일 때 홈에서 채우는 인기 진행 중 공연 (깜빡임 없이 바로 보이게)
+      queryClient.prefetchQuery({
+        ...queries.performances.popular(4),
+      }),
       queryClient.prefetchQuery(
         queries.jobs.list({
           page: 1,
