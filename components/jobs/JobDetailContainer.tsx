@@ -33,15 +33,15 @@ const JobDetailContainer = ({ deleteJob, job }: Props) => {
     <div className="mx-auto mt-4 max-w-screen-lg px-4 md:px-8">
       <div className="flex flex-col md:flex-row">
         {job?.imageUrl && (
-          <div className="relative h-[244px] w-full md:w-[400px]">
+          <div className="relative aspect-[5/3] w-full shrink-0 overflow-hidden rounded-xl border border-[#EEF0F3] bg-white md:w-[400px]">
             <FallbackImage
               src={job?.imageUrl}
               alt={`${job?.companyName}_job_image`}
               fill
               fallbackText={job.companyName}
               quality={100}
-              sizes="(max-width: 768px) 100px 180px, (max-width: 1200px) 200px, 200px"
-              className="rounded-xl"
+              sizes="(max-width: 768px) 100vw, 400px"
+              className="object-contain"
             />
           </div>
         )}
