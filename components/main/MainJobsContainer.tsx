@@ -49,15 +49,15 @@ const MainJobsContainer = () => {
           >
             <AspectRatio
               ratio={5 / 3}
-              className="relative cursor-pointer rounded-lg border-2 border-whitesmoke"
+              className="relative cursor-pointer overflow-hidden rounded-lg border-2 border-whitesmoke bg-white"
             >
               <FallbackImage
                 src={job.imageUrl}
                 alt={`${job.companyName}_job_image`}
                 fill
                 fallbackText={job.companyName}
-                sizes="(max-width: 768px) 100px 130px, (max-width: 1200px) 200px, 185px"
-                className="rounded-lg"
+                sizes="(max-width: 1200px) 200px, 185px"
+                className="object-contain"
               />
             </AspectRatio>
           </Link>
@@ -71,15 +71,15 @@ const MainJobsContainer = () => {
               <Link key={job.id} href={`/jobs/${job.id}`} prefetch={false}>
                 <AspectRatio
                   ratio={5 / 3}
-                  className="relative cursor-pointer rounded-lg border-2 border-whitesmoke"
+                  className="relative cursor-pointer overflow-hidden rounded-lg border-2 border-whitesmoke bg-white"
                 >
                   <FallbackImage
                     src={job.imageUrl}
                     alt={`${job.companyName}_job_image`}
                     fill
                     fallbackText={job.companyName}
-                    sizes="(max-width: 768px) 100px 180px, 198px 280px"
-                    className="rounded-md"
+                    sizes="(max-width: 768px) 60vw, 280px"
+                    className="object-contain"
                   />
                 </AspectRatio>
               </Link>
