@@ -6,6 +6,7 @@ import {
   getAdminEngagement,
   getAdminExploration,
   getAdminAppVersions,
+  getAdminCompetitionReviews,
   getAdminInquiries,
   getAdminInquiry,
   getAdminOverview,
@@ -307,6 +308,10 @@ const admin = createQueryKeys("admin", {
   users: (params: AdminUsersParams) => ({
     queryKey: [params],
     queryFn: () => getAdminUsers(params),
+  }),
+  competitionReviews: (page: number) => ({
+    queryKey: [page],
+    queryFn: () => getAdminCompetitionReviews(page),
   }),
   inquiries: (page: number) => ({
     queryKey: [page],

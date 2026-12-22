@@ -1,4 +1,5 @@
-import { DetailApiResponse, SuccessResponse } from "@/interface"
+import { DetailApiResponse, ListResponse, SuccessResponse } from "@/interface"
+import { COMPETITION } from "@/types/competitions"
 import { authApiRequest } from "."
 import {
   AdminBreakdown,
@@ -98,6 +99,22 @@ export const updateAdminUserType = (id: number, type: "ADMIN" | "CLIENT") =>
 /* 탈퇴 처리 — 익명화 + soft delete + 푸시 토큰 삭제. 자기 자신·관리자는 서버가 거절 */
 export const withdrawAdminUser = (id: number) =>
   authApiRequest.delete<SuccessResponse>(`/admin/users/${id}`)
+
+/* ---------- 콩쿠르 검토 ---------- */
+
+/* 승인을 기다리는 공고 (최근 등록순, 20건씩) */
+export const getAdminCompetitionReviews = async (
+  page: number,
+): Promise<ListResponse<COMPETITION, "competitions">> => {
+  const response = await authApiRequest.get<
+    DetailApiResponse<ListResponse<COMPETITION, "competitions">>
+  >("/admin/competitions/reviews", { params: { page } })
+  return response.item
+}
+
+/* 승인 — 검토 중 공고를 게시한다 */
+export const publishCompetition = (id: number) =>
+  authApiRequest.post<SuccessResponse>(`/competitions/${id}/publish`)
 
 /* ---------- 문의 ---------- */
 

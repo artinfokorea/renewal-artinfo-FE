@@ -8,6 +8,7 @@ const ITEMS = [
   { href: "/admin", label: "지표" },
   { href: "/admin/exploration", label: "상세 탐색" },
   { href: "/admin/users", label: "회원 관리" },
+  { href: "/admin/competitions", label: "콩쿠르 검토" },
   { href: "/admin/inquiries", label: "문의" },
   { href: "/admin/app-version", label: "앱 버전" },
 ] as const
