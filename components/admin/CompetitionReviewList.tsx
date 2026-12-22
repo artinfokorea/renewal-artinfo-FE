@@ -5,6 +5,7 @@ import Link from "next/link"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { queries } from "@/lib/queries"
 import { publishCompetition } from "@/services/admin"
+import { deleteCompetition } from "@/services/competitions"
 import { COMPETITION, PHASE_LABEL } from "@/types/competitions"
 import { kstDateTime } from "@/components/admin/format"
 import Pagination from "@/components/admin/Pagination"
@@ -13,12 +14,20 @@ import useToast from "@/hooks/useToast"
 
 const PAGE_SIZE = 20
 
-/** 관리자 — 승인을 기다리는 콩쿠르 공고. 제목을 누르면 새 탭에서 상세(수정·삭제 포함)를 볼 수 있다 */
+type ReviewAction = { kind: "publish" | "delete"; competition: COMPETITION }
+
+const confirmMessage = ({ kind, competition }: ReviewAction) => {
+  if (kind === "delete") return `'${competition.title}' 공고가 등록자에게도 보이지 않게 됩니다. 등록자에게 알림은 가지 않습니다.`
+  const closed = competition.phase === "CLOSED" ? " 이미 끝난 대회라 기본 목록에는 나오지 않고 '지난 대회'에서만 보입니다." : ""
+  return `'${competition.title}' 공고가 모두에게 보입니다.${closed}`
+}
+
+/** 관리자 — 승인을 기다리는 콩쿠르 공고. 승인하거나 삭제한다. 제목을 누르면 새 탭에서 상세를 볼 수 있다 */
 const CompetitionReviewList = () => {
   const queryClient = useQueryClient()
   const { successToast, errorToast } = useToast()
   const [page, setPage] = useState(1)
-  const [target, setTarget] = useState<COMPETITION | null>(null)
+  const [target, setTarget] = useState<ReviewAction | null>(null)
 
   const { data, error } = useQuery({
     ...queries.admin.competitionReviews(page),
@@ -31,13 +40,14 @@ const CompetitionReviewList = () => {
   }, [data, page])
 
   const { mutate, isPending, variables } = useMutation({
-    mutationFn: (competition: COMPETITION) => publishCompetition(competition.id),
-    onSuccess: (_, competition) => {
-      successToast(`'${competition.title}' 공고를 게시했습니다.`)
+    mutationFn: ({ kind, competition }: ReviewAction) =>
+      kind === "publish" ? publishCompetition(competition.id) : deleteCompetition(competition.id),
+    onSuccess: (_, { kind, competition }) => {
+      successToast(`'${competition.title}' 공고를 ${kind === "publish" ? "게시" : "삭제"}했습니다.`)
       queryClient.invalidateQueries({ queryKey: queries.admin.competitionReviews._def })
       queryClient.invalidateQueries({ queryKey: queries.competitions._def })
     },
-    onError: (e: any) => errorToast(e?.response?.data?.message ?? "승인하지 못했습니다. 잠시 후 다시 시도해 주세요."),
+    onError: (e: any) => errorToast(e?.response?.data?.message ?? e?.message ?? "처리하지 못했습니다. 잠시 후 다시 시도해 주세요."),
   })
 
   if (error) {
@@ -72,14 +82,28 @@ const CompetitionReviewList = () => {
                   #{c.id} · 회원 #{c.authorId ?? "–"} · {kstDateTime(c.createdAt)} 등록
                 </span>
               </div>
-              <button
-                type="button"
-                disabled={isPending}
-                onClick={() => setTarget(c)}
-                className="h-9 shrink-0 rounded-lg bg-[#191F28] px-4 text-[13px] font-bold text-white disabled:opacity-40"
-              >
-                {isPending && variables?.id === c.id ? "처리 중" : "승인"}
-              </button>
+              {isPending && variables?.competition.id === c.id ? (
+                <span className="shrink-0 text-[13px] text-[#8B95A1]">처리 중</span>
+              ) : (
+                <div className="flex shrink-0 gap-1.5">
+                  <button
+                    type="button"
+                    disabled={isPending}
+                    onClick={() => setTarget({ kind: "delete", competition: c })}
+                    className="h-9 rounded-lg border border-[#E5E8EB] bg-white px-3 text-[13px] font-bold text-error disabled:opacity-40"
+                  >
+                    삭제
+                  </button>
+                  <button
+                    type="button"
+                    disabled={isPending}
+                    onClick={() => setTarget({ kind: "publish", competition: c })}
+                    className="h-9 rounded-lg bg-[#191F28] px-4 text-[13px] font-bold text-white disabled:opacity-40"
+                  >
+                    승인
+                  </button>
+                </div>
+              )}
             </li>
           ))}
         </ul>
@@ -88,12 +112,8 @@ const CompetitionReviewList = () => {
       <ConfirmDialog
         isOpen={!!target}
         handleDialog={() => setTarget(null)}
-        title="이 공고를 게시할까요?"
-        description={
-          target
-            ? `'${target.title}' 공고가 모두에게 보입니다.${target.phase === "CLOSED" ? " 이미 끝난 대회라 기본 목록에는 나오지 않고 '지난 대회'에서만 보입니다." : ""}`
-            : undefined
-        }
+        title={target?.kind === "delete" ? "이 공고를 삭제할까요?" : "이 공고를 게시할까요?"}
+        description={target ? confirmMessage(target) : undefined}
         action={() => {
           if (target) mutate(target)
           setTarget(null)
