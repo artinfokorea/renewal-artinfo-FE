@@ -107,6 +107,33 @@ export interface AdminVisitors {
   visitors: AdminVisitor[]
 }
 
+/* ---------- 문의 ---------- */
+
+export interface AdminInquiry {
+  id: number
+  title: string
+  /** 마스킹된 이메일 */
+  email: string
+  createdAt: string
+}
+
+export interface AdminInquiries {
+  total: number
+  page: number
+  size: number
+  totalPages: number
+  inquiries: AdminInquiry[]
+}
+
+export interface AdminInquiryDetail {
+  id: number
+  title: string
+  /** 이메일 원문 (답장용) */
+  email: string
+  contents: string
+  createdAt: string
+}
+
 /* ---------- 회원 관리 ---------- */
 
 export type AdminUserFilter =

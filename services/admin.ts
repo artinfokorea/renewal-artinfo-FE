@@ -6,6 +6,8 @@ import {
   AdminEngagement,
   AdminExploration,
   AdminAppVersions,
+  AdminInquiries,
+  AdminInquiryDetail,
   AdminOverview,
   AppPlatform,
   SaveAppVersionBody,
@@ -96,6 +98,29 @@ export const updateAdminUserType = (id: number, type: "ADMIN" | "CLIENT") =>
 /* 탈퇴 처리 — 익명화 + soft delete + 푸시 토큰 삭제. 자기 자신·관리자는 서버가 거절 */
 export const withdrawAdminUser = (id: number) =>
   authApiRequest.delete<SuccessResponse>(`/admin/users/${id}`)
+
+/* ---------- 문의 ---------- */
+
+/* 문의 목록 (최신순, 20건씩) — 이메일은 가려져 온다 */
+export const getAdminInquiries = async (
+  page: number,
+): Promise<AdminInquiries> => {
+  const response = await authApiRequest.get<DetailApiResponse<AdminInquiries>>(
+    "/admin/inquiries",
+    { params: { page } },
+  )
+  return response.item
+}
+
+/* 문의 상세 — 본문 전체와 이메일 원문 */
+export const getAdminInquiry = async (
+  id: number,
+): Promise<AdminInquiryDetail> => {
+  const response = await authApiRequest.get<
+    DetailApiResponse<AdminInquiryDetail>
+  >(`/admin/inquiries/${id}`)
+  return response.item
+}
 
 /* ---------- 앱 최소 버전 ---------- */
 

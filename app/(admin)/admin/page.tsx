@@ -301,14 +301,19 @@ const AdminPage = () => {
             <ul className="flex flex-col divide-y divide-[#F2F4F6]">
               {breakdown?.recentInquiries.length === 0 && <li className="py-2 text-sm text-coolgray">문의가 없습니다.</li>}
               {breakdown?.recentInquiries.map(i => (
-                <li key={i.id} className="flex flex-col gap-0.5 py-2 text-sm">
-                  <span className="truncate text-[#191F28]">{i.title}</span>
-                  <span className="text-[12px] text-[#8B95A1]">
-                    {i.email} · {filter.FROM_NOW_COMMENT(i.createdAt)}
-                  </span>
+                <li key={i.id} className="py-2 text-sm">
+                  <Link href={`/admin/inquiries/${i.id}`} className="flex flex-col gap-0.5 text-[#191F28] hover:text-main">
+                    <span className="truncate">{i.title}</span>
+                    <span className="text-[12px] text-[#8B95A1]">
+                      {i.email} · {filter.FROM_NOW_COMMENT(i.createdAt)}
+                    </span>
+                  </Link>
                 </li>
               ))}
             </ul>
+            <Link href="/admin/inquiries" className="self-start text-[13px] font-semibold text-[#4E5968] hover:text-main">
+              전체 문의 보기
+            </Link>
           </Card>
         </div>
       </div>
